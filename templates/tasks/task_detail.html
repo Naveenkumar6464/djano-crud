@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'task_list' %}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to List
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h2><i class="fas fa-clipboard-check"></i> {{ task.title }}</h2>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Priority:</strong>
+                    <span class="badge priority-{{ task.priority }} priority-badge">
+                        {{ task.get_priority_display }}
+                    </span>
+                </p>
+                <p><strong>Status:</strong>
+                    <span class="badge bg-info">{{ task.get_status_display }}</span>
+                </p>
+                <p><strong>Created:</strong> {{ task.created_at|date:"F d, Y H:i" }}</p>
+                <p><strong>Last Updated:</strong> {{ task.updated_at|date:"F d, Y H:i" }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Due Date:</strong>
+                    {% if task.due_date %}
+                        {{ task.due_date|date:"F d, Y H:i" }}
+                    {% else %}
+                        <span class="text-muted">No due date set</span>
+                    {% endif %}
+                </p>
+                <p><strong>Created By:</strong>
+                    {% if task.created_by %}
+                        {{ task.created_by.username }}
+                    {% else %}
+                        <span class="text-muted">Anonymous</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        <hr>
+        <h5>Description:</h5>
+        <p>{{ task.description|default:"No description provided." }}</p>
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'task_update' task.pk %}" class="btn btn-warning">
+            <i class="fas fa-edit"></i> Edit Task
+        </a>
+        <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Delete Task
+        </a>
+    </div>
+</div>
+{% endblock %}
