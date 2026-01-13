@@ -99,7 +99,7 @@
     chatSocket.onclose = function(e) {
         connectionStatus.textContent = 'Disconnected';
         connectionStatus.className = 'badge bg-danger';
-        console.log('WebSocket connection closed');
+        // console.log('WebSocket connection closed');
     };
 
     chatSocket.onerror = function(e) {
